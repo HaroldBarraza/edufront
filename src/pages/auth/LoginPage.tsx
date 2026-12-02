@@ -82,15 +82,105 @@ export function LoginPage() {
         </div>
 
         <div className="panel" style={{ padding: "32px" }}>
-          <div>
-            <p>Credenciales</p>
-            <p>administrado: admin@sgaf.com</p>
-            <p>recepcionista: recepcion@sgaf.com</p>
-            <p>profesor: juan.perez@sgaf.com</p>
-            <p>estudiante activo: pedro.sanchez@sgaf.com</p>
-            <p>estudiante suspendido: moroso@sgaf.com</p>
-            <p>password: password123</p>
-          </div>
+          <details
+            className="credentials-details"
+            style={{ marginBottom: "28px" }}
+          >
+            <summary
+              style={{
+                cursor: "pointer",
+                fontWeight: 600,
+                fontSize: "13px",
+                color: "var(--muted)",
+                marginBottom: "10px",
+                userSelect: "none",
+                listStyle: "none",
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+              }}
+            >
+              <span
+                style={{
+                  display: "inline-block",
+                  transition: "transform 0.2s",
+                }}
+              >
+              </span>
+              Credenciales de prueba
+            </summary>
+
+            <div
+              style={{
+                background: "var(--navy-900)",
+                borderRadius: "10px",
+                padding: "16px 18px",
+                display: "grid",
+                gap: "8px",
+              }}
+            >
+              {[
+                { label: "administrado", email: "admin@sgaf.com" },
+                { label: "recepcionista", email: "recepcion@sgaf.com" },
+                { label: "profesor", email: "juan.perez@sgaf.com" },
+                { label: "estudiante activo", email: "pedro.sanchez@sgaf.com" },
+                { label: "estudiante suspendido", email: "moroso@sgaf.com" },
+              ].map(({ label, email }) => (
+                <div
+                  key={label}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "baseline",
+                    fontSize: "12px",
+                    gap: "12px",
+                  }}
+                >
+                  <span
+                    style={{
+                      color: "var(--blue-300)",
+                      fontWeight: 600,
+                      textTransform: "capitalize",
+                      whiteSpace: "nowrap",
+                      minWidth: "140px",
+                    }}
+                  >
+                    {label}
+                  </span>
+                  <span style={{ color: "var(--muted)", fontWeight: 500 }}>
+                    {email}
+                  </span>
+                </div>
+              ))}
+
+              <div
+                style={{
+                  borderTop: "1px solid var(--navy-800)",
+                  marginTop: "4px",
+                  paddingTop: "8px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "baseline",
+                  fontSize: "12px",
+                  gap: "12px",
+                }}
+              >
+                <span style={{ color: "var(--blue-300)", fontWeight: 600 }}>
+                  contraseña
+                </span>
+                <span
+                  style={{
+                    color: "var(--muted)",
+                    fontFamily: "monospace",
+                    fontWeight: 500,
+                    letterSpacing: "0.05em",
+                  }}
+                >
+                  password123
+                </span>
+              </div>
+            </div>
+          </details>
           <h2
             style={{
               fontFamily: "Libre Caslon Display, Georgia, serif",
