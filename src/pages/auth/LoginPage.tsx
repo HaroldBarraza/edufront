@@ -106,13 +106,14 @@ export function LoginPage() {
                   transition: "transform 0.2s",
                 }}
               >
+
               </span>
               Credenciales de prueba
             </summary>
 
             <div
               style={{
-                background: "var(--navy-900)",
+                background: "var(--navy-100)",
                 borderRadius: "10px",
                 padding: "16px 18px",
                 display: "grid",
@@ -120,7 +121,7 @@ export function LoginPage() {
               }}
             >
               {[
-                { label: "administrado", email: "admin@sgaf.com" },
+                { label: "administrador", email: "admin@sgaf.com" },
                 { label: "recepcionista", email: "recepcion@sgaf.com" },
                 { label: "profesor", email: "juan.perez@sgaf.com" },
                 { label: "estudiante activo", email: "pedro.sanchez@sgaf.com" },
