@@ -61,7 +61,15 @@ export function LoginPage() {
             <Logo />
           </div>
         </div>
-
+        <div>
+          <p>Credenciales</p>
+          <p>administrado: admin@sgaf.com</p>
+          <p>recepcionista: recepcion@sgaf.com</p>
+          <p>profesor: juan.perez@sgaf.com</p>
+          <p>estudiante activo: pedro.sanchez@sgaf.com</p>
+          <p>estudiante suspendido: moroso@sgaf.com</p>
+          <p>password: password123</p>
+        </div>
         <div className="panel" style={{ padding: '32px' }}>
           <h2
             style={{

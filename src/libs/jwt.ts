@@ -1,4 +1,3 @@
-
 import type { JwtPayload } from "../types/auth.types";
 
 export function decodeJwt(token: string): JwtPayload | null {

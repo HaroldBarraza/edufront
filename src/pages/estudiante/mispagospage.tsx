@@ -4,6 +4,7 @@ import {
   Clock,
   CreditCard,
   XCircle,
+  ExternalLink,
 } from "lucide-react";
 import { useAuthStore } from "../../stores/useAuthstore";
 import { useHistorialFinanciero } from "../../hooks/useHistorialFinanciero";
@@ -11,6 +12,9 @@ import { PageHeader } from "../../components/ui/PageHeader";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import type { EstadoDeuda, RazonPago } from "../../types/financiero.types";
+import { useState } from "react";
+import { pagoService } from "../../service/pagos.service";
+
 
 const ESTILOS_ESTADO: Record<
   EstadoDeuda,
@@ -57,6 +61,22 @@ export function MisPagosPage() {
   const { obligaciones, cargando, error, stats } = useHistorialFinanciero(
     usuario?.id,
   );
+  const [iniciandoPago, setIniciandoPago] = useState<number | null>(null);
+  const [errorPago, setErrorPagon] = useState<string | null>(null);
+
+  const pagoenLinea = async (obligacioneId: number) => {
+    setIniciandoPago(obligacioneId);
+    setErrorPagon(null);
+    try {
+      const { checkout_url } = await pagoService.crearPago(obligacioneId);
+      window.location.href = checkout_url;
+    } catch (err) {
+      setErrorPagon(
+        err instanceof Error ? err.message : "No se pudo procesar el pago ",
+      );
+      setIniciandoPago(null);
+    }
+  };
 
   if (cargando) {
     return <p className="p-6 text-slate-500">Cargando tu historial…</p>;
@@ -105,7 +125,6 @@ export function MisPagosPage() {
         </div>
       </div>
 
-      {/* Alerta proactiva si hay vencidas */}
       {stats.vencidas > 0 && (
         <ErrorBanner
           variante="advertencia"
@@ -117,7 +136,6 @@ export function MisPagosPage() {
         />
       )}
 
-      {/* Lista */}
       {obligaciones.length === 0 ? (
         <EmptyState
           icon={CreditCard}
@@ -174,7 +192,6 @@ export function MisPagosPage() {
                   </div>
                 </div>
 
-                {/* Pagos asociados */}
                 {o.pagos.length > 0 && (
                   <div className="mt-4 rounded-xl bg-slate-50 p-3">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -203,6 +220,37 @@ export function MisPagosPage() {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )}
+                {(o.estado === "PENDIENTE" || o.estado === "VENCIDO") && (
+                  <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-blue-900">
+                          ¿Prefieres pagar en línea?
+                        </p>
+                        <p className="mt-1 text-xs text-blue-700">
+                          Se abrirá una pasarela de pago seguro. Al completar el
+                          pago, tu obligación se marcará como PAGADA
+                          automáticamente.
+                        </p>
+                        {errorPago && (
+                          <p className="mt-2 text-xs font-semibold text-red-600">
+                            {errorPago}
+                          </p>
+                        )}
+                      </div>
+                      <button
+                        onClick={() => void pagoenLinea(o.id_obligacion)}
+                        disabled={iniciandoPago === o.id_obligacion}
+                        className="shrink-0"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        {iniciandoPago === o.id_obligacion
+                          ? "Redirigiendo…"
+                          : "Pagar en línea"}
+                      </button>
+                    </div>
                   </div>
                 )}
               </article>
