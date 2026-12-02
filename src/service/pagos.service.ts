@@ -1,5 +1,9 @@
-import { api } from '../libs/axios';
-import type { MetodoPago, Pago } from '../types/financiero.types';
+import { api } from "../libs/axios";
+import type { MetodoPago, Pago } from "../types/financiero.types";
+
+export interface CheckoutResponse {
+  checkout_url: string;
+}
 
 export interface CrearPagoDto {
   obligacion_id: number;
@@ -11,5 +15,11 @@ export interface CrearPagoDto {
 
 export const pagoService = {
   crear: async (dto: CrearPagoDto): Promise<Pago> =>
-    (await api.post<Pago>('/pago', dto)).data,
+    (await api.post<Pago>("/pagos", dto)).data,
+  crearPago: async (obligacionid: number): Promise<CheckoutResponse> =>
+    (
+      await api.post<CheckoutResponse>("/pagos/mockpay/checkout", {
+        obligacion_id: obligacionid,
+      })
+    ).data,
 };

@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import axios from "axios";
 import { authService } from "../service/auth.service";
 import { decodeJwt } from "../libs/jwt";
 import type { LoginDTO, Rol, UsuarioSesion } from "../types/auth.types";
